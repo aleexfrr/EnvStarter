@@ -3,6 +3,7 @@ from PyQt6.QtWidgets import (
     QLineEdit, QMessageBox, QPushButton, QVBoxLayout,
 )
 from src.config_manager import guardar_nueva_app, editar_app
+from src.styles import QSS_DIALOG
 
 
 class ConfigDialog(QDialog):
@@ -10,6 +11,7 @@ class ConfigDialog(QDialog):
 
     def __init__(self, parent=None, perfil_actual="Desarrollo", nombre_inicial="", comando_inicial=""):
         super().__init__(parent)
+        self.setStyleSheet(QSS_DIALOG)
         self.perfil_actual = perfil_actual
         self.es_edicion = bool(nombre_inicial)
         self.nombre_antiguo = nombre_inicial
